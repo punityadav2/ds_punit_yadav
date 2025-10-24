@@ -1,0 +1,55 @@
+**Title:** Web3 Trading Analysis: Trader Behavior vs Bitcoin Market Sentiment
+
+**Author:** Punit Yadav
+**Date:** 24/10/25
+
+### Executive Summary
+
+This report analyzes historical trader activity and Bitcoin market sentiment (Fear / Greed). We examine how trader profitability, risk taking (leverage), trade volume, and trade sizes vary under Fear vs Greed market conditions. Key findings are summarized with actionable recommendations for risk-aware trading strategies.
+
+### Data Sources
+
+1. Historical Trader Data (trades) — columns include account, symbol, execution_price, size, side, time, start_position, event, closedPnL, leverage, etc.
+2. Bitcoin Market Sentiment — daily classification: Fear or Greed.
+
+### Methodology
+
+1. Data cleaning & standardization.
+2. Merging trades and sentiment on date.
+3. Calculation of per-trade metrics and aggregated statistics by sentiment.
+4. Visual analysis (time series, distributions, correlation heatmaps).
+5. Statistical hypothesis testing (t-test / Mann-Whitney) to check distribution differences.
+
+### Key Metrics Computed
+
+* Total trades, average closedPnL, median closedPnL, win rate, average leverage, average trade size, average loss when loss occurs.
+
+### Results (example wording — replace numbers with your outputs after running notebooks)
+
+* **Trade volume:** Average daily trades increase/decrease during Greed vs Fear.
+* **Profitability:** Average closedPnL under Greed is X vs Y under Fear (p = Z from t-test), indicating ...
+* **Risk (Leverage):** Traders tend to use higher leverage during [Greed/Fear], average leverage = ...
+* **Win rate:** Win rate is higher/lower in [Fear/Greed] with values ...
+* **Correlations:** ClosedPnL correlates positively/negatively with size/leverage; correlation coefficients: ...
+
+### Visuals
+
+(Include generated PNG files: timeseries_trades_per_day.png, closedPnL_by_sentiment.png, leverage_distribution.png, heatmap_corr.png)
+
+### Conclusions & Recommendations
+
+1. If traders increase leverage during Greed and profitability does not increase proportionally, recommend stricter leverage caps or volatility-aware position sizing.
+2. If win rates drop during Fear but average losses are larger, emphasize better stop-loss practices and reduced position sizes during Fear regimes.
+3. Use rolling metric thresholds (7-day average closedPnL) to trigger automatic risk adjustments.
+
+### Limitations
+
+* Sentiment classification granularity (daily) may mask intra-day regime shifts.
+* Data quality issues: missing timestamps, inconsistent column names.
+
+### Next Steps
+
+* Incorporate on-chain metrics and orderbook data to refine signals.
+* Build a predictive model to forecast short-term regime switches (Fear <-> Greed) using time-series features and trader activity signals.
+
+---
